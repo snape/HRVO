@@ -45,8 +45,10 @@ if(BUILD_EXAMPLES)
     set(HRVO_EXAMPLES_COMPILE_DEFINITIONS HRVO_OUTPUT_TIME_AND_POSITIONS=0)
   endif()
 
-  if(ENABLE_INTERPROCEDURAL_OPTIMIZATION
-      AND HRVO_INTERPROCEDURAL_OPTIMIZATION_SUPPORTED)
+  if(
+    ENABLE_INTERPROCEDURAL_OPTIMIZATION
+    AND HRVO_INTERPROCEDURAL_OPTIMIZATION_SUPPORTED
+  )
     set(HRVO_EXAMPLES_INTERPROCEDURAL_OPTIMIZATION ON)
   else()
     set(HRVO_EXAMPLES_INTERPROCEDURAL_OPTIMIZATION OFF)
@@ -56,20 +58,22 @@ if(BUILD_EXAMPLES)
   check_pie_supported()
 
   add_executable(Circle Circle.cc)
-  target_compile_definitions(Circle PRIVATE
-    ${HRVO_EXAMPLES_COMPILE_DEFINITIONS})
+  target_compile_definitions(
+    Circle
+    PRIVATE ${HRVO_EXAMPLES_COMPILE_DEFINITIONS}
+  )
   target_link_libraries(Circle PRIVATE ${HRVO_LIBRARY})
   if(ENABLE_OPENMP AND OpenMP_FOUND)
     target_link_libraries(Circle PRIVATE OpenMP::OpenMP_CXX)
   endif()
-  set_target_properties(Circle PROPERTIES
-    INTERPROCEDURAL_OPTIMIZATION ${HRVO_EXAMPLES_INTERPROCEDURAL_OPTIMIZATION})
+  set_target_properties(
+    Circle
+    PROPERTIES
+      INTERPROCEDURAL_OPTIMIZATION ${HRVO_EXAMPLES_INTERPROCEDURAL_OPTIMIZATION}
+  )
   if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)
-    set_target_properties(Circle PROPERTIES
-      SPDX_LICENSE Apache-2.0)
+    set_target_properties(Circle PROPERTIES SPDX_LICENSE Apache-2.0)
   endif()
   add_test(NAME Circle COMMAND Circle)
-  set_tests_properties(Circle PROPERTIES
-    LABELS medium
-    TIMEOUT 60)
+  set_tests_properties(Circle PROPERTIES LABELS medium TIMEOUT 60)
 endif()
