@@ -62,7 +62,8 @@ class Agent::Candidate {
   std::size_t velocityObstacle2_;
 };
 
-Agent::Candidate::Candidate() : velocityObstacle1_(0U), velocityObstacle2_(0U) {}
+Agent::Candidate::Candidate()
+    : velocityObstacle1_(0U), velocityObstacle2_(0U) {}
 
 /**
  * @brief A hybrid reciprocal velocity obstacle.
