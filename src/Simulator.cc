@@ -39,6 +39,7 @@
 #include "Simulator.h"
 
 #include <stdexcept>
+#include <string> /* IWYU pragma: keep */
 
 #include "Agent.h"
 #include "Goal.h"
