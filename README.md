@@ -76,6 +76,7 @@ demonstrate direct, collision-free, and oscillation-free navigation.
 ![Bazel](https://github.com/snape/HRVO/actions/workflows/bazel.yml/badge.svg?branch=main)
 ![CMake](https://github.com/snape/HRVO/actions/workflows/cmake.yml/badge.svg?branch=main)
 ![Meson](https://github.com/snape/HRVO/actions/workflows/meson.yml/badge.svg?branch=main)
+[![Codecov](https://codecov.io/gh/snape/HRVO/graph/badge.svg)](https://codecov.io/gh/snape/HRVO)
 
 <!-- REUSE-IgnoreStart -->
 SPDX-FileCopyrightText: 2009 University of North Carolina at Chapel Hill  
