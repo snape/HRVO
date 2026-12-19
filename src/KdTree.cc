@@ -155,7 +155,6 @@ void KdTree::buildRecursive(std::size_t begin, std::size_t end,
 
     if (left == begin) {
       ++left;
-      ++right;
     }
 
     nodes_[node].left_ = node + 1U;
