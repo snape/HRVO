@@ -73,7 +73,7 @@ int main() {
       std::cout << " " << simulator.getAgentPosition(i);
     }
 
-    std::cout << std::endl;
+    std::cout << '\n';
 #endif /* HRVO_OUTPUT_TIME_AND_POSITIONS */
 
     simulator.doStep();

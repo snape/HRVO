@@ -78,8 +78,7 @@ std::size_t Simulator::addAgent(const Vector2 &position, std::size_t goalNo) {
     throw std::runtime_error("Agent defaults not set when adding agent.");
   }
 
-  Agent *const agent = new Agent(this, position, goalNo);
-  agents_.push_back(agent);
+  agents_.push_back(new Agent(this, position, goalNo));
 
   return agents_.size() - 1U;
 }
@@ -93,21 +92,19 @@ std::size_t Simulator::addAgent(const Vector2 &position, std::size_t goalNo,
 #endif /* HRVO_DIFFERENTIAL_DRIVE */
                                 float uncertaintyOffset, float maxAccel,
                                 const Vector2 &velocity, float orientation) {
-  Agent *const agent = new Agent(this, position, goalNo, neighborDist,
-                                 maxNeighbors, radius, velocity, maxAccel,
-                                 goalRadius, prefSpeed, maxSpeed, orientation,
+  agents_.push_back(new Agent(this, position, goalNo, neighborDist,
+                              maxNeighbors, radius, velocity, maxAccel,
+                              goalRadius, prefSpeed, maxSpeed, orientation,
 #if HRVO_DIFFERENTIAL_DRIVE
-                                 timeToOrientation, wheelTrack,
+                              timeToOrientation, wheelTrack,
 #endif /* HRVO_DIFFERENTIAL_DRIVE */
-                                 uncertaintyOffset);
-  agents_.push_back(agent);
+                              uncertaintyOffset));
 
   return agents_.size() - 1U;
 }
 
 std::size_t Simulator::addGoal(const Vector2 &position) {
-  Goal *const goal = new Goal(position);
-  goals_.push_back(goal);
+  goals_.push_back(new Goal(position));
 
   return goals_.size() - 1U;
 }
