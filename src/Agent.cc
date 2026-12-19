@@ -196,7 +196,7 @@ void Agent::computeNewVelocity() {
     if (absSq(relativePosition) > combinedRadius * combinedRadius) {
       const float angle = atan(relativePosition);
       const float openingAngle =
-          std::asin((combinedRadius) / abs(relativePosition));
+          std::asin(combinedRadius / abs(relativePosition));
 
       velocityObstacle.side1_ = Vector2(std::cos(angle - openingAngle),
                                         std::sin(angle - openingAngle));
@@ -211,7 +211,7 @@ void Agent::computeNewVelocity() {
 
         velocityObstacle.apex_ =
             other->velocity_ + s * velocityObstacle.side1_ -
-            (uncertaintyOffset_ * abs(relativePosition) / (combinedRadius)) *
+            (uncertaintyOffset_ * abs(relativePosition) / combinedRadius) *
                 normalize(relativePosition);
       } else {
         const float s =
@@ -219,7 +219,7 @@ void Agent::computeNewVelocity() {
 
         velocityObstacle.apex_ =
             other->velocity_ + s * velocityObstacle.side2_ -
-            (uncertaintyOffset_ * abs(relativePosition) / (combinedRadius)) *
+            (uncertaintyOffset_ * abs(relativePosition) / combinedRadius) *
                 normalize(relativePosition);
       }
 
