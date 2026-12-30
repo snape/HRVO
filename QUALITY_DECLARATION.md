@@ -241,29 +241,31 @@ the project README.
 
 ### Feature Testing [4.i]
 
-One system-level simulation scenario forms the test suite, run via `ctest`
-(CMake), `bazel test` (Bazel), and `meson test` (Meson):
+Unit tests (GoogleTest) and a system-level simulation scenario form the test
+suite, run via `ctest` (CMake), `bazel test` (Bazel), and `meson test` (Meson):
 
+- **Unit tests** (`tests/`): `AvoidanceTest`, `EdgeCaseTest`, and
+  `SimulatorTest`, covering collision avoidance, symmetry and oscillation
+  stability, k-D tree recursion, degenerate edge cases, and simulation defaults.
 - **Circle**: 250 agents initially distributed on a circle moving to their
   antipodal positions.
 
-This scenario exercises all documented features of the library, including
+Together, these tests exercise all documented features of the library, including
 agent management, the k-D tree spatial index, and step-wise simulation.
 
 ### Public API Testing [4.ii]
 
-The Circle simulation scenario exercises the major public API functions of
-`Simulator` and `Vector2`. Dedicated unit tests for individual API functions
-are not currently present.
+The unit test suite and Circle simulation scenario exercise the major public API
+functions of `Simulator` and `Vector2`.
 
 ### Coverage [4.iii]
 
 Code coverage is measured in CI on Ubuntu (amd64 and arm64) via
 [`.github/workflows/coverage.yml`](.github/workflows/coverage.yml) using `gcovr`
-over the simulation test suite when C++ or Meson files change (and on a daily
-schedule). Combined Cobertura XML reports are published as workflow artifacts
-and uploaded to Codecov on pushes and same-repository pull requests (skipped for
-fork pull requests).
+over the unit test suite (`--suite unit`) when C++ or Meson files change (and on
+a daily schedule). Combined Cobertura XML reports are published as workflow
+artifacts and uploaded to Codecov on pushes and same-repository pull requests
+(skipped for fork pull requests).
 
 ### Performance [4.iv]
 
@@ -349,6 +351,8 @@ None.
 - **OpenMP** (optional): a widely-adopted, ISO-standardized API for shared-memory
   parallel computing, available in all major compiler toolchains. Enabling
   OpenMP parallelizes simulation steps across available processors.
+- **GoogleTest** (test-only): used for the unit test suite in `tests/`. Not
+  required at runtime.
 
 ## Platform Support [6]
 
