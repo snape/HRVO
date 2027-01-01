@@ -85,10 +85,11 @@ void KdTree::build() {
     agents_.push_back(i);
   }
 
-  nodes_.resize(2U * simulator_->agents_.size() - 1U);
-
   if (!agents_.empty()) {
+    nodes_.resize(2U * agents_.size() - 1U);
     buildRecursive(0U, agents_.size(), 0U);
+  } else {
+    nodes_.clear();
   }
 }
 

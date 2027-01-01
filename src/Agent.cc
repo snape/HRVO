@@ -175,7 +175,10 @@ Agent::~Agent() {}
 
 void Agent::computeNeighbors() {
   neighbors_.clear();
-  simulator_->kdTree_->query(this, neighborDist_ * neighborDist_);
+
+  if (maxNeighbors_ > 0U) {
+    simulator_->kdTree_->query(this, neighborDist_ * neighborDist_);
+  }
 }
 
 void Agent::computeNewVelocity() {
@@ -189,7 +192,7 @@ void Agent::computeNewVelocity() {
        iter != neighbors_.end(); ++iter) {
     const Agent *const other = simulator_->agents_[iter->second];
 
-    const Vector2 relativePosition = position_ - other->position_;
+    const Vector2 relativePosition = other->position_ - position_;
     const Vector2 relativeVelocity = velocity_ - other->velocity_;
     const float combinedRadius = radius_ + other->radius_;
 
